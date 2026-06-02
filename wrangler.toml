@@ -1,0 +1,14 @@
+name = "sila57"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare Pages output directory produced by `npm run build`.
+pages_build_output_dir = "dist/public"
+
+# D1 binding — accessible inside Pages Functions as `context.env.DB`.
+# Replace `database_id` with the ID returned by:
+#   wrangler d1 create sila57-db
+[[d1_databases]]
+binding = "DB"
+database_name = "sila57-db"
+database_id = "REPLACE_WITH_DATABASE_ID"

@@ -1,0 +1,39 @@
+# Dependencies and build artifacts are produced inside the image.
+node_modules
+dist
+.vite
+
+# Local SQLite database files must never be baked into the image \u2014
+# the production DB lives on the Render persistent disk.
+data.db
+data.db-shm
+data.db-wal
+data.db-journal
+*.sqlite
+*.sqlite3
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# VCS, editor, OS
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# QA / development artifacts that should not ship to the runtime image.
+qa-*.png
+*.md
+!RENDER_DEPLOY.md
+
+# Docker self
+Dockerfile
+.dockerignore

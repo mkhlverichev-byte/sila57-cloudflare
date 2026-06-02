@@ -1,0 +1,29 @@
+# Render Blueprint for sila57.
+# Apply via Render Dashboard -> Blueprints -> "New Blueprint Instance" and
+# point it at this repo. Render will create the Web Service and the disk.
+#
+# Docs:
+#   https://render.com/docs/blueprint-spec
+#   https://render.com/docs/disks
+
+services:
+  - type: web
+    name: sila57
+    runtime: docker
+    plan: starter            # smallest plan that supports persistent disks
+    region: frankfurt        # change if you prefer another region
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATABASE_PATH
+        value: /var/data/data.db
+    disk:
+      name: sila57-data
+      mountPath: /var/data
+      sizeGB: 1
